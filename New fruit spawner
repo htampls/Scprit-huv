@@ -1,0 +1,73 @@
+
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui")
+gui.Name = "DarkSyntaxLoader"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local box = Instance.new("Frame")
+box.Size = UDim2.fromOffset(340, 180)
+box.Position = UDim2.fromScale(0.5, 0.5)
+box.AnchorPoint = Vector2.new(0.5, 0.5)
+box.BackgroundColor3 = Color3.fromRGB(12, 12, 16)
+box.Parent = gui
+
+Instance.new("UICorner", box).CornerRadius = UDim.new(0, 12)
+
+local stroke = Instance.new("UIStroke", box)
+stroke.Color = Color3.fromRGB(255, 30, 45)
+stroke.Thickness = 2
+
+local function label(text, y, size)
+    local l = Instance.new("TextLabel")
+    l.Size = UDim2.new(1, -20, 0, 30)
+    l.Position = UDim2.fromOffset(10, y)
+    l.BackgroundTransparency = 1
+    l.Text = text
+    l.TextSize = size
+    l.Font = Enum.Font.GothamBold
+    l.TextColor3 = Color3.fromRGB(255, 255, 255)
+    l.Parent = box
+    return l
+end
+
+local title = label("DARK SYNTAX", 10, 22)
+title.TextColor3 = Color3.fromRGB(255, 45, 60)
+
+label("FRUIT SPAWNER", 42, 16)
+local status = label("Initializing visuals...", 75, 12)
+local percent = label("1%", 125, 18)
+
+local track = Instance.new("Frame")
+track.Size = UDim2.fromOffset(290, 10)
+track.Position = UDim2.fromOffset(25, 112)
+track.BackgroundColor3 = Color3.fromRGB(40, 40, 45)
+track.Parent = box
+
+Instance.new("UICorner", track)
+
+local bar = Instance.new("Frame")
+bar.Size = UDim2.fromScale(0.01, 1)
+bar.BackgroundColor3 = Color3.fromRGB(255, 30, 45)
+bar.Parent = track
+
+Instance.new("UICorner", bar)
+
+local messages = {
+    "Initializing visuals...",
+    "Loading fruit models...",
+    "Preparing effects...",
+    "Rendering interface...",
+    "Finalizing visuals..."
+}
+
+for i = 1, 99 do
+    percent.Text = i .. "%"
+    bar.Size = UDim2.fromScale(i / 100, 1)
+    status.Text = messages[math.min(5, math.ceil(i / 20))]
+    task.wait(600 / 99)
+end
+
+status.Text = "Visual loading complete"
+task.wait(2)
+gui:Destroy()

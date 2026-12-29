@@ -1,0 +1,57 @@
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui", player.PlayerGui)
+gui.Name = "DarkSyntax"
+gui.ResetOnSpawn = false
+
+local box = Instance.new("Frame", gui)
+box.Size = UDim2.new(0, 250, 0, 95)
+box.Position = UDim2.new(0.5, -125, 0.5, -47)
+box.BackgroundColor3 = Color3.fromRGB(12, 12, 16)
+box.BorderSizePixel = 0
+
+Instance.new("UICorner", box).CornerRadius = UDim.new(0, 12)
+
+local stroke = Instance.new("UIStroke", box)
+stroke.Color = Color3.fromRGB(255, 30, 60)
+stroke.Thickness = 1.5
+
+local function label(text, y, size)
+    local l = Instance.new("TextLabel", box)
+    l.Size = UDim2.new(1, 0, 0, 24)
+    l.Position = UDim2.new(0, 0, 0, y)
+    l.BackgroundTransparency = 1
+    l.Text = text
+    l.TextColor3 = Color3.fromRGB(255, 60, 90)
+    l.Font = Enum.Font.GothamBold
+    l.TextSize = size
+    return l
+end
+
+label("DARK SYNTAX", 5, 18)
+local status = label("100X LUCK | 0%", 30, 13)
+
+local bar = Instance.new("Frame", box)
+bar.Size = UDim2.new(0.88, 0, 0, 6)
+bar.Position = UDim2.new(0.06, 0, 0, 59)
+bar.BackgroundColor3 = Color3.fromRGB(45, 25, 30)
+bar.BorderSizePixel = 0
+
+local fill = Instance.new("Frame", bar)
+fill.Size = UDim2.new(0, 0, 1, 0)
+fill.BackgroundColor3 = Color3.fromRGB(255, 30, 60)
+fill.BorderSizePixel = 0
+
+label("ALYA • PREMIUM", 69, 10)
+
+local start = os.clock()
+
+while true do
+    local progress = math.min((os.clock() - start) / 600, 1)
+    local percent = math.floor(progress * 99)
+
+    status.Text = "100X LUCK | " .. percent .. "%"
+    fill.Size = UDim2.new(percent / 100, 0, 1, 0)
+
+    if progress >= 1 then break end
+    task.wait(0.1)
+end

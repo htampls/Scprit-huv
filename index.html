@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090810">
+<title>DARK SYNTAX | Script Library</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090810;color:#fff;font-family:Arial,sans-serif}
+:root{--purple:#a66cff;--panel:#14121e}
+header{height:70px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#0d0b15;border-bottom:1px solid #30243e;position:sticky;top:0;z-index:5}
+.logo{font-size:20px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--purple)}
+nav{display:flex;gap:18px}
+nav a{color:#aaa;text-decoration:none;font-size:13px}
+nav a:hover{color:white}
+.hero{text-align:center;padding:90px 20px;background:radial-gradient(ellipse,#29163f,#090810 70%)}
+.hero small{color:#c5a2ff;letter-spacing:4px}
+.hero h1{font-size:52px;margin:20px 0}
+.hero h1 span{color:var(--purple)}
+.hero p{color:#aaa;line-height:1.8}
+.btn{display:inline-block;padding:13px 24px;margin-top:25px;background:var(--purple);color:white;border:0;border-radius:7px;text-decoration:none;font-weight:bold;cursor:pointer}
+.section{padding:60px 7%}
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{font-size:29px;margin-bottom:10px}
+.heading p{color:#999;font-size:14px}
+.search{width:100%;max-width:600px;display:block;margin:0 auto 30px;padding:15px;border-radius:8px;background:#14121e;border:1px solid #40334f;color:white;outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:var(--panel);padding:22px;border:1px solid #30283d;border-radius:12px;transition:.2s}
+.card:hover{border-color:var(--purple);transform:translateY(-4px)}
+.tag{color:var(--purple);font-size:10px;letter-spacing:2px}
+.card h3{font-size:20px;margin:15px 0 10px}
+.card p{font-size:13px;color:#999;line-height:1.7}
+.card button{width:100%;padding:12px;margin-top:18px;border:1px solid #493264;border-radius:7px;background:#241735;color:#dfcaff;cursor:pointer;font-weight:bold}
+.card button:hover{background:#493064}
+.about{background:#11101a;text-align:center;border-block:1px solid #292536}
+.about p{max-width:650px;margin:18px auto;color:#aaa;line-height:1.8}
+.community{text-align:center}
+.community p{color:#999;margin-top:12px}
+footer{text-align:center;padding:30px;border-top:1px solid #292536;color:#777;font-size:12px;line-height:2}
+.modal{display:none;position:fixed;inset:0;z-index:20;background:#000d;padding:15px;align-items:center;justify-content:center}
+.modal.active{display:flex}
+.modal-box{width:100%;max-width:750px;max-height:85vh;overflow:auto;background:#14121e;border:1px solid #493264;border-radius:12px;padding:22px}
+.modal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.close{background:none;border:0;color:white;font-size:27px;cursor:pointer}
+pre{padding:18px;background:#08080d;border:1px solid #302940;border-radius:8px;overflow:auto;color:#d8c5ff;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.8}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.action{padding:12px 18px;border:0;border-radius:7px;background:var(--purple);color:white;cursor:pointer;font-weight:bold}
+.secondary{background:#30243f}
+.status{color:#999;font-size:12px;margin-bottom:12px}
+.empty{display:none;text-align:center;color:#999;padding:25px}
+@media(max-width:600px){
+header{padding:0 4%}
+.logo{font-size:16px}
+nav{gap:10px}
+nav a{font-size:11px}
+.hero h1{font-size:38px}
+.section{padding:45px 5%}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">DARK <span>SYNTAX</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#scripts">Scripts</a>
+<a href="#about">About</a>
+<a href="#community">Discord</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<small>OFFICIAL SCRIPT LIBRARY</small>
+<h1>DARK <span>SYNTAX</span></h1>
+<p>Explore the collection of Lua project loaders.<br>View and copy the code directly.</p>
+<a href="#scripts" class="btn">EXPLORE LIBRARY</a>
+</section>
+
+<section class="section" id="scripts">
+<div class="heading">
+<h2>Script Library</h2>
+<p>Choose a project to view its Lua code.</p>
+</div>
+<input class="search" id="search" placeholder="Search scripts..." oninput="searchScripts()">
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty">No scripts found.</div>
+</section>
+
+<section class="section about" id="about">
+<div class="heading">
+<h2>About DARK SYNTAX</h2>
+<p>One hub. Multiple projects.</p>
+</div>
+<p>DARK SYNTAX is a community project library for discovering and viewing Lua resources and project loaders.</p>
+</section>
+
+<section class="section community" id="community">
+<h2>Join Our Community</h2>
+<p>Stay updated with project announcements.</p>
+<a class="btn" href="YOUR_DISCORD_INVITE" target="_blank">JOIN DISCORD</a>
+</section>
+
+<footer>
+<div class="logo">DARK <span>SYNTAX</span></div>
+<p>© 2026 DARK SYNTAX. All rights reserved.</p>
+</footer>
+
+<div class="modal" id="modal" onclick="outsideClose(event)">
+<div class="modal-box">
+<div class="modal-top">
+<h2 id="modalTitle">Script</h2>
+<button class="close" onclick="closeModal()">×</button>
+</div>
+<p class="status">LUA SOURCE • DARK SYNTAX</p>
+<pre id="code"></pre>
+<div class="actions">
+<button class="action" onclick="copyScript()">COPY SCRIPT</button>
+<button class="action secondary" onclick="closeModal()">CLOSE</button>
+</div>
+<p id="copyStatus" class="status" style="margin-top:12px"></p>
+</div>
+</div>
+
+<script>
+const scripts=[
+{
+name:"Auto Bounty",
+category:"BLOX FRUITS",
+code:'loadstring(game:HttpGet("https://raw.githubusercontent.com/htampls/Scprit-huv/refs/heads/main/Autobounty"))()'
+},
+{
+name:"Quantum Hub",
+category:"HUB",
+code:'loadstring(game:HttpGet("https://raw.githubusercontent.com/htampls/Scprit-huv/refs/heads/main/QuantumHub"))()'
+},
+{
+name:"Trade Freeze",
+category:"PROJECT",
+code:'loadstring(game:HttpGet("https://raw.githubusercontent.com/htampls/Scprit-huv/refs/heads/main/TradeFreeze"))()'
+},
+{
+name:"100X Luck",
+category:"FEATURED",
+code:'loadstring(game:HttpGet("https://raw.githubusercontent.com/htampls/Scprit-huv/refs/heads/main/x100Luck"))()'
+},
+{
+name:"Fruits Spawner",
+category:"BLOX FRUITS",
+code:'loadstring(game:HttpGet("https://raw.githubusercontent.com/htampls/Scprit-huv/refs/heads/main/Fruitsspawner"))()'
+},
+{
+name:"Winter Update",
+category:"UPDATE",
+code:'loadstring(game:HttpGet("https://raw.githubusercontent.com/htampls/Scprit-huv/refs/heads/main/Winterupdate"))()'
+}
+];
+
+let selectedScript=null;
+const grid=document.getElementById("grid");
+
+function render(list){
+grid.innerHTML="";
+list.forEach((item,index)=>{
+const card=document.createElement("article");
+card.className="card";
+
+const tag=document.createElement("span");
+tag.className="tag";
+tag.textContent=item.category;
+
+const title=document.createElement("h3");
+title.textContent=item.name;
+
+const desc=document.createElement("p");
+desc.textContent="Lua project loader • View and copy source.";
+
+const button=document.createElement("button");
+button.textContent="VIEW SCRIPT";
+button.onclick=()=>openScript(item);
+
+card.append(tag,title,desc,button);
+grid.appendChild(card);
+});
+document.getElementById("empty").style.display=list.length?"none":"block";
+}
+
+function searchScripts(){
+const q=document.getElementById("search").value.toLowerCase();
+render(scripts.filter(s=>(s.name+" "+s.category).toLowerCase().includes(q)));
+}
+
+function openScript(item){
+selectedScript=item;
+document.getElementById("modalTitle").textContent=item.name;
+document.getElementById("code").textContent=item.code;
+document.getElementById("copyStatus").textContent="";
+document.getElementById("modal").classList.add("active");
+}
+
+function closeModal(){
+document.getElementById("modal").classList.remove("active");
+}
+
+function outsideClose(event){
+if(event.target.id==="modal")closeModal();
+}
+
+async function copyScript(){
+if(!selectedScript)return;
+const text=selectedScript.code;
+const status=document.getElementById("copyStatus");
+
+try{
+if(navigator.clipboard && window.isSecureContext){
+await navigator.clipboard.writeText(text);
+}else{
+const area=document.createElement("textarea");
+area.value=text;
+area.style.position="fixed";
+area.style.opacity="0";
+document.body.appendChild(area);
+area.select();
+const ok=document.execCommand("copy");
+area.remove();
+if(!ok)throw new Error("Copy failed");
+}
+status.textContent="✓ Script copied successfully!";
+}catch(e){
+status.textContent="Copy unavailable. Select the code and copy it manually.";
+}
+}
+
+render(scripts);
+</script>
+</body>
+</html>

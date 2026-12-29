@@ -1,0 +1,65 @@
+local gui = Instance.new("ScreenGui")
+gui.Name = "VoidHub"
+gui.ResetOnSpawn = false
+gui.Parent = game.Players.LocalPlayer.PlayerGui
+
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.fromOffset(320, 180)
+frame.Position = UDim2.fromScale(0.5, 0.5)
+frame.AnchorPoint = Vector2.new(0.5, 0.5)
+frame.BackgroundColor3 = Color3.fromRGB(12, 5, 24)
+
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 16)
+
+local stroke = Instance.new("UIStroke", frame)
+stroke.Color = Color3.fromRGB(155, 50, 255)
+stroke.Thickness = 2
+
+local function label(text, y, size)
+    local l = Instance.new("TextLabel", frame)
+    l.Size = UDim2.new(1, 0, 0, size)
+    l.Position = UDim2.fromOffset(0, y)
+    l.BackgroundTransparency = 1
+    l.Text = text
+    l.Font = Enum.Font.GothamBold
+    l.TextColor3 = Color3.fromRGB(190, 100, 255)
+    l.TextSize = size - 4
+    return l
+end
+
+label("V", 0, 75)
+label("VOID HUB", 75, 28)
+local status = label("Initializing Void... 1%", 110, 20)
+
+local bar = Instance.new("Frame", frame)
+bar.Position = UDim2.fromOffset(20, 145)
+bar.Size = UDim2.new(1, -40, 0, 8)
+bar.BackgroundColor3 = Color3.fromRGB(45, 20, 65)
+
+Instance.new("UICorner", bar).CornerRadius = UDim.new(1, 0)
+
+local fill = Instance.new("Frame", bar)
+fill.BackgroundColor3 = Color3.fromRGB(165, 60, 255)
+fill.Size = UDim2.fromScale(0, 1)
+
+Instance.new("UICorner", fill).CornerRadius = UDim.new(1, 0)
+
+local duration = 600
+local start = os.clock()
+
+while os.clock() - start < duration do
+    local progress = math.clamp(
+        (os.clock() - start) / duration, 0, 1
+    )
+    local percent = math.clamp(
+        math.floor(progress * 99) + 1, 1, 99
+    )
+
+    status.Text = "Initializing Void... " .. percent .. "%"
+    fill.Size = UDim2.fromScale(progress, 1)
+
+    task.wait(0.1)
+end
+
+fill.Size = UDim2.fromScale(1, 1)
+status.Text = "VOID HUB | Ready"

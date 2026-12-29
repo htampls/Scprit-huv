@@ -1,0 +1,62 @@
+-- DARK SYNTAX | Loading Visual
+local gui = Instance.new("ScreenGui")
+gui.Name = "DarkSyntax"
+gui.Parent = game.Players.LocalPlayer.PlayerGui
+
+local box = Instance.new("Frame", gui)
+box.Size = UDim2.new(0, 300, 0, 115)
+box.Position = UDim2.new(0.5, -150, 0.5, -57)
+box.BackgroundColor3 = Color3.fromRGB(12, 12, 16)
+box.BorderSizePixel = 0
+Instance.new("UICorner", box).CornerRadius = UDim.new(0, 10)
+
+local stroke = Instance.new("UIStroke", box)
+stroke.Color = Color3.fromRGB(255, 35, 55)
+stroke.Thickness = 1.5
+
+local function label(text, y, size, color)
+    local l = Instance.new("TextLabel", box)
+    l.Size = UDim2.new(1, -20, 0, 24)
+    l.Position = UDim2.new(0, 10, 0, y)
+    l.BackgroundTransparency = 1
+    l.Text = text
+    l.TextColor3 = color
+    l.Font = Enum.Font.Code
+    l.TextSize = size
+    return l
+end
+
+label("DARK SYNTAX", 8, 21, Color3.fromRGB(255, 40, 60))
+local status = label("Initializing...", 34, 13, Color3.new(1,1,1))
+local percent = label("1%", 83, 14, Color3.fromRGB(255, 50, 70))
+
+local bar = Instance.new("Frame", box)
+bar.Size = UDim2.new(1, -30, 0, 7)
+bar.Position = UDim2.new(0, 15, 0, 65)
+bar.BackgroundColor3 = Color3.fromRGB(40, 40, 48)
+bar.BorderSizePixel = 0
+
+local fill = Instance.new("Frame", bar)
+fill.BackgroundColor3 = Color3.fromRGB(255, 30, 55)
+fill.BorderSizePixel = 0
+fill.Size = UDim2.new(0, 0, 1, 0)
+
+local stages = {
+    "Initializing interface...",
+    "Loading visual assets...",
+    "Preparing modules...",
+    "Loading cracked edition...",
+    "Applying Dark Syntax theme...",
+    "Finalizing interface..."
+}
+
+for i = 1, 99 do
+    percent.Text = i .. "%"
+    status.Text = stages[math.min(6, math.ceil(i / 17))]
+    fill.Size = UDim2.new(i / 99, 0, 1, 0)
+    task.wait(600 / 99)
+end
+
+status.Text = "Loading complete"
+task.wait(2)
+gui:Destroy()

@@ -1,0 +1,99 @@
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+local gui = Instance.new("ScreenGui")
+gui.Name = "DarkSyntaxLoading"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local function round(obj, radius)
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, radius)
+    corner.Parent = obj
+end
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.fromOffset(380, 190)
+frame.Position = UDim2.new(0.5, -190, 0.5, -95)
+frame.BackgroundColor3 = Color3.fromRGB(12, 12, 15)
+frame.BorderSizePixel = 0
+frame.Parent = gui
+round(frame, 12)
+
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(255, 25, 45)
+stroke.Thickness = 2
+stroke.Parent = frame
+
+local function label(text, y, size, color)
+    local obj = Instance.new("TextLabel")
+    obj.BackgroundTransparency = 1
+    obj.Size = UDim2.new(1, -30, 0, 30)
+    obj.Position = UDim2.fromOffset(15, y)
+    obj.Font = Enum.Font.GothamBold
+    obj.TextSize = size
+    obj.TextColor3 = color
+    obj.Text = text
+    obj.Parent = frame
+    return obj
+end
+
+label("DARK SYNTAX", 12, 25, Color3.fromRGB(255, 40, 55))
+
+local status = label("Initializing interface...", 50, 13,
+    Color3.fromRGB(200, 200, 200))
+
+local percent = label("1%", 82, 20, Color3.new(1, 1, 1))
+
+local track = Instance.new("Frame")
+track.Size = UDim2.new(1, -40, 0, 10)
+track.Position = UDim2.fromOffset(20, 123)
+track.BackgroundColor3 = Color3.fromRGB(45, 45, 50)
+track.BorderSizePixel = 0
+track.Parent = frame
+round(track, 5)
+
+local fill = Instance.new("Frame")
+fill.Size = UDim2.fromScale(0.01, 1)
+fill.BackgroundColor3 = Color3.fromRGB(255, 25, 45)
+fill.BorderSizePixel = 0
+fill.Parent = track
+round(fill, 5)
+
+label("DARK SYNTAX • LOADER V1.0", 148, 11,
+    Color3.fromRGB(150, 150, 150))
+
+local messages = {
+    "Initializing interface...",
+    "Loading visual assets...",
+    "Preparing modules...",
+    "Setting up interface...",
+    "Applying theme...",
+    "Finishing loading..."
+}
+
+local duration = 900
+local start = os.clock()
+
+while true do
+    local progress = math.min((os.clock() - start) / duration, 1)
+    local value = math.min(100, 1 + math.floor(progress * 99))
+
+    percent.Text = value .. "%"
+    status.Text = messages[math.min(
+        #messages, math.floor(progress * #messages) + 1
+    )]
+
+    fill.Size = UDim2.fromScale(value / 100, 1)
+
+    if progress >= 1 then
+        break
+    end
+
+    task.wait(0.1)
+end
+
+status.Text = "Loading complete"
+task.wait(1)
+gui:Destroy()

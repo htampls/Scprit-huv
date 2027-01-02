@@ -1,0 +1,284 @@
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local old = playerGui:FindFirstChild("MobileUI")
+if old then old:Destroy() end
+
+local BG = Color3.fromRGB(11, 13, 20)
+local CARD = Color3.fromRGB(20, 23, 33)
+local ACCENT = Color3.fromRGB(255, 199, 44)
+local WHITE = Color3.fromRGB(255, 255, 255)
+local GREY = Color3.fromRGB(156, 163, 175)
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "MobileUI"
+gui.ResetOnSpawn = false
+gui.Parent = playerGui
+
+local function round(obj, radius)
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, radius)
+	corner.Parent = obj
+end
+
+local main = Instance.new("Frame")
+main.Size = UDim2.fromOffset(300, 340)
+main.AnchorPoint = Vector2.new(0.5, 0.5)
+main.Position = UDim2.fromScale(0.5, 0.5)
+main.BackgroundColor3 = BG
+main.BorderSizePixel = 0
+main.ClipsDescendants = true
+main.Parent = gui
+round(main, 14)
+
+local stroke = Instance.new("UIStroke")
+stroke.Color = ACCENT
+stroke.Transparency = 0.4
+stroke.Thickness = 1.5
+stroke.Parent = main
+
+local scale = Instance.new("UIScale")
+scale.Parent = main
+
+local function updateScale()
+	local camera = workspace.CurrentCamera
+	if not camera then return end
+
+	local v = camera.ViewportSize
+
+	if UIS.TouchEnabled then
+		scale.Scale = math.clamp(
+			math.min(v.X / 370, v.Y / 450),
+			0.65, 1
+		)
+	else
+		scale.Scale = 1
+	end
+end
+
+updateScale()
+
+local camera = workspace.CurrentCamera
+if camera then
+	camera:GetPropertyChangedSignal("ViewportSize"):Connect(updateScale)
+end
+
+local header = Instance.new("Frame")
+header.Size = UDim2.new(1, 0, 0, 45)
+header.BackgroundTransparency = 1
+header.Parent = main
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -55, 0, 23)
+title.Position = UDim2.fromOffset(12, 3)
+title.BackgroundTransparency = 1
+title.Font = Enum.Font.GothamBold
+title.Text = "⭐ Permanent Unlocker"
+title.TextColor3 = ACCENT
+title.TextSize = 14
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Parent = header
+
+local credit = Instance.new("TextLabel")
+credit.Size = UDim2.new(1, -55, 0, 15)
+credit.Position = UDim2.fromOffset(13, 25)
+credit.BackgroundTransparency = 1
+credit.Font = Enum.Font.GothamMedium
+credit.Text = "Mobile Interface"
+credit.TextColor3 = GREY
+credit.TextSize = 10
+credit.TextXAlignment = Enum.TextXAlignment.Left
+credit.Parent = header
+
+local minimize = Instance.new("TextButton")
+minimize.Size = UDim2.fromOffset(27, 25)
+minimize.Position = UDim2.new(1, -36, 0, 10)
+minimize.BackgroundColor3 = CARD
+minimize.Text = "—"
+minimize.TextColor3 = ACCENT
+minimize.Font = Enum.Font.GothamBold
+minimize.TextSize = 15
+minimize.Parent = header
+round(minimize, 6)
+
+local content = Instance.new("Frame")
+content.Size = UDim2.new(1, -20, 1, -52)
+content.Position = UDim2.fromOffset(10, 46)
+content.BackgroundTransparency = 1
+content.Parent = main
+
+local selected = Instance.new("TextLabel")
+selected.Size = UDim2.new(1, 0, 0, 38)
+selected.BackgroundColor3 = CARD
+selected.Text = "Selected: Portal"
+selected.TextColor3 = WHITE
+selected.Font = Enum.Font.GothamBold
+selected.TextSize = 13
+selected.Parent = content
+round(selected, 8)
+
+local grid = Instance.new("ScrollingFrame")
+grid.Size = UDim2.new(1, 0, 0, 202)
+grid.Position = UDim2.fromOffset(0, 46)
+grid.BackgroundColor3 = CARD
+grid.BorderSizePixel = 0
+grid.ScrollBarThickness = 3
+grid.ScrollBarImageColor3 = ACCENT
+grid.CanvasSize = UDim2.new()
+grid.AutomaticCanvasSize = Enum.AutomaticSize.Y
+grid.Parent = content
+round(grid, 8)
+
+local padding = Instance.new("UIPadding")
+padding.PaddingTop = UDim.new(0, 6)
+padding.PaddingLeft = UDim.new(0, 6)
+padding.PaddingBottom = UDim.new(0, 6)
+padding.Parent = grid
+
+local layout = Instance.new("UIGridLayout")
+layout.CellSize = UDim2.new(0, 65, 0, 42)
+layout.CellPadding = UDim2.fromOffset(4, 5)
+layout.SortOrder = Enum.SortOrder.LayoutOrder
+layout.Parent = grid
+
+local toggle = Instance.new("TextButton")
+toggle.Size = UDim2.new(1, 0, 0, 34)
+toggle.Position = UDim2.fromOffset(0, 256)
+toggle.BackgroundColor3 = CARD
+toggle.TextColor3 = WHITE
+toggle.Font = Enum.Font.GothamBold
+toggle.TextSize = 13
+toggle.Text = "Preview: OFF"
+toggle.Parent = content
+round(toggle, 8)
+
+local fruits = {
+	"Rocket", "Spin", "Blade", "Spring",
+	"Bomb", "Smoke", "Spike", "Flame",
+	"Eagle", "Ice", "Sand", "Dark",
+	"Diamond", "Light", "Rubber", "Ghost",
+	"Magma", "Quake", "Buddha", "Love",
+	"Creation", "Spider", "Sound", "Phoenix",
+	"Portal", "Lightning", "Pain", "Blizzard",
+	"Gravity", "Mammoth", "T-Rex", "Dough",
+	"Shadow", "Venom", "Gas", "Spirit",
+	"Tiger", "Yeti", "Kitsune", "Control",
+	"Dragon", "Magnet"
+}
+
+local current = "Portal"
+local enabled = false
+local buttons = {}
+
+local function refresh()
+	selected.Text = "Selected: " .. current
+	toggle.Text = enabled and "Preview: ON" or "Preview: OFF"
+	toggle.BackgroundColor3 = enabled
+		and Color3.fromRGB(23, 120, 60)
+		or CARD
+
+	for name, button in pairs(buttons) do
+		button.BackgroundColor3 = name == current
+			and Color3.fromRGB(100, 76, 20)
+			or BG
+	end
+end
+
+for i, name in ipairs(fruits) do
+	local button = Instance.new("TextButton")
+	button.LayoutOrder = i
+	button.BackgroundColor3 = BG
+	button.TextColor3 = WHITE
+	button.Font = Enum.Font.GothamBold
+	button.TextSize = 10
+	button.Text = name
+	button.Parent = grid
+	round(button, 6)
+
+	buttons[name] = button
+
+	button.Activated:Connect(function()
+		current = name
+		enabled = false
+		refresh()
+	end)
+end
+
+toggle.Activated:Connect(function()
+	enabled = not enabled
+	refresh()
+end)
+
+local minimized = false
+local tweenInfo = TweenInfo.new(
+	0.2,
+	Enum.EasingStyle.Quad,
+	Enum.EasingDirection.Out
+)
+
+minimize.Activated:Connect(function()
+	minimized = not minimized
+
+	if minimized then
+		content.Visible = false
+		minimize.Text = "+"
+		TweenService:Create(main, tweenInfo, {
+			Size = UDim2.fromOffset(300, 45)
+		}):Play()
+	else
+		minimize.Text = "—"
+		local tween = TweenService:Create(main, tweenInfo, {
+			Size = UDim2.fromOffset(300, 340)
+		})
+		tween:Play()
+		tween.Completed:Connect(function()
+			if not minimized then
+				content.Visible = true
+			end
+		end)
+	end
+end)
+
+local dragging = false
+local dragStart
+local startPos
+local activeInput
+
+header.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.Touch
+	or input.UserInputType == Enum.UserInputType.MouseButton1 then
+		dragging = true
+		dragStart = input.Position
+		startPos = main.Position
+		activeInput = input
+	end
+end)
+
+UIS.InputChanged:Connect(function(input)
+	if not dragging then return end
+
+	if input == activeInput
+	or input.UserInputType == Enum.UserInputType.MouseMovement then
+		local delta = input.Position - dragStart
+
+		main.Position = UDim2.new(
+			startPos.X.Scale,
+			startPos.X.Offset + delta.X,
+			startPos.Y.Scale,
+			startPos.Y.Offset + delta.Y
+		)
+	end
+end)
+
+UIS.InputEnded:Connect(function(input)
+	if input == activeInput then
+		dragging = false
+		activeInput = nil
+	end
+end)
+
+refresh()
